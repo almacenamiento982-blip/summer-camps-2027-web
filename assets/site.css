@@ -21,7 +21,7 @@ h2{font-size:clamp(44px,7.4vw,116px)}h3{font-size:clamp(27px,2.7vw,40px);line-he
 .cab .bt{min-height:44px;padding:0 20px;font-size:15px}
 /* portada */
 .por{position:relative;color:#fff;background:var(--n);min-height:min(100svh,980px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.por>picture img,.por>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.por>picture img{object-position:50% 8%}.pas img[src*=a_tela]{object-position:50% 30%}.por>video{opacity:0;transition:opacity .9s}.por>video.v{opacity:1;transition:opacity .4s .18s}.por>picture{position:absolute;inset:0;z-index:-2;transition:opacity .22s}.por.vv>picture{opacity:0}
+.por>picture img,.por>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.pas img[src*=a_tela]{object-position:50% 30%}.por>video{opacity:0}.por>video.v{opacity:1}.por>picture{position:absolute;inset:0;z-index:-2}
 .por:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,8,.93) 0,rgba(8,8,8,.62) 38%,rgba(8,8,8,.08) 72%,rgba(8,8,8,.5) 100%)}
 .por .in{width:100%;padding:calc(var(--cab) + 40px) var(--m) clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:end}
 .por h1{font-size:clamp(66px,11.6vw,196px);line-height:.84}.por.gen h1{font-size:clamp(58px,9.6vw,164px)}.por .t{min-width:0}.por h1.ci{font-size:min(calc((100vw - 2*var(--m) - 470px)/var(--c)),250px,31svh)}

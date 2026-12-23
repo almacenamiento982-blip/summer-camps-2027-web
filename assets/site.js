@@ -11,11 +11,10 @@ d.querySelectorAll('.idi button').forEach(function(b){b.onclick=function(){SC.L(
 var cab=d.querySelector('.cab');if(cab&&!cab.classList.contains('s')){var f=function(){cab.classList.toggle('f',scrollY>40)};addEventListener('scroll',f,{passive:true});f()}
 // apariciones
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});d.querySelectorAll('.ap').forEach(function(e){io.observe(e)})}else d.querySelectorAll('.ap').forEach(function(e){e.classList.add('v')});
-// video de fondo: entra después de la foto; no se carga con ahorro de datos ni movimiento reducido
+// video de fondo: arranca en la propia página, sobre su primer cuadro; no se carga con ahorro de datos ni movimiento reducido
 var v=d.querySelector('.por>video'),pa=d.querySelector('.pausa');if(v){var c=navigator.connection||{},no=c.saveData||/2g/.test(c.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(no){v.remove();pa.remove()}else{var quieto=false,ic=function(){pa.innerHTML=quieto?'<svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 2l12 7-12 7z"/></svg>':'<svg viewBox="0 0 18 18" fill="currentColor"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';pa.setAttribute('aria-pressed',quieto)};
-var ya=0,car=function(){if(ya)return;ya=1;v.src=matchMedia('(max-width:820px)').matches?v.dataset.cel:v.dataset.pc;v.play().catch(function(){})};v.addEventListener('playing',function(){v.classList.add('v');v.parentNode.classList.add('vv')},{once:true});addEventListener('load',function(){setTimeout(car,1600)});
-pa.onclick=function(){quieto=!quieto;quieto?v.pause():v.play();ic()};ic();new IntersectionObserver(function(x){if(!ya||quieto)return;x[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}}
+pa.onclick=function(){quieto=!quieto;quieto?v.pause():v.play();ic()};ic();new IntersectionObserver(function(x){if(quieto)return;x[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}}
 // mensaje en video
 d.querySelectorAll('.jes .vi').forEach(function(b){var w=b.querySelector('video'),p=b.querySelector('.pl');var po=function(){w.poster=w.dataset.poster};'IntersectionObserver'in window?new IntersectionObserver(function(x,o){if(x[0].isIntersecting){po();o.disconnect()}},{rootMargin:'900px'}).observe(b):po();p.onclick=function(){if(!w.src)w.src=w.dataset.src;w.controls=true;p.hidden=true;w.play().catch(function(){});w.focus();SC.L(H.lang)};w.addEventListener('ended',function(){w.controls=false;p.hidden=false})});
 // galería: botón de pausa
