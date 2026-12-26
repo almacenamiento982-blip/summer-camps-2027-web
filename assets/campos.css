@@ -1,0 +1,27 @@
+/* Campos propios: listas, calendario y casillas. Los usan la portada, las sedes y la inscripción. */
+:root{--r:14px;--li:#8f8c83;--cr:#fbf4e3;--som:0 24px 60px -18px rgba(11,11,11,.42),0 4px 14px rgba(11,11,11,.08)}
+.cp>input,.sl-b{border-radius:var(--r)}.cp>input{transition:border-color .15s,box-shadow .15s}.cp>input:hover,.sl-b:hover{border-color:var(--n)}
+.cp>input:focus{outline:0;border-color:var(--n);box-shadow:0 0 0 4px rgba(201,163,78,.5)}
+.sl{position:relative;display:block;margin-top:6px}.sl>select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;border:0;margin:0}
+.sl-b{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 14px;border:1.5px solid var(--li);background:#fff;font-weight:500;font-size:17px;line-height:1.25;text-align:left;cursor:pointer;color:var(--n);transition:border-color .15s,box-shadow .15s}
+.sl-b[aria-expanded=true],.sl-b:focus-visible{outline:0;border-color:var(--n);box-shadow:0 0 0 4px rgba(201,163,78,.5)}
+.sl-b>span{flex:1;min-width:0}.sl-b small{display:block;font-size:14px;font-weight:400;color:var(--t)}.sl-b .vac0{color:#6a6860;font-weight:400}.sl-b>img{width:46px;height:46px;border-radius:10px;object-fit:cover;margin:-1px 0 -1px -7px;flex:none}
+.sl-b>i{width:9px;height:9px;border:solid;border-width:0 2.2px 2.2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;flex:none;margin-right:3px}.sl-b[aria-expanded=true]>i{transform:translateY(2px) rotate(225deg)}
+.sl:has([aria-invalid=true]) .sl-b{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.pop{position:fixed;inset:auto;margin:0;border:0;padding:0;background:#fff;color:var(--n);border-radius:18px;box-shadow:var(--som);z-index:90;display:none;flex-direction:column;overflow:hidden;font:400 16px/1.4 Mont,Arial,sans-serif;max-width:none}
+.pop.v{display:flex;animation:pop .16s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+.pop .cab0{display:none;align-items:center;justify-content:space-between;padding:8px 10px 4px 20px;font:700 27px/1 JF;text-transform:uppercase}.pop .x{width:48px;height:48px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;border-radius:50%}
+.pop .bus{padding:12px 12px 6px}.pop .bus input{width:100%;height:48px;border:1.5px solid var(--li);border-radius:12px;padding:0 14px 0 42px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234b4a46' stroke-width='2'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat 13px center/18px}.pop .bus input:focus{outline:0;border-color:var(--n);box-shadow:0 0 0 3px rgba(201,163,78,.45)}
+.pop ul{list-style:none;margin:0;padding:6px;overflow:auto;overscroll-behavior:contain;flex:1;outline:0;scrollbar-width:thin}
+.pop li{display:flex;align-items:center;gap:14px;min-height:48px;padding:7px 12px;border-radius:12px;cursor:pointer;font-weight:600}.pop li>span{flex:1}.pop li small{display:block;font-weight:400;font-size:14.5px;color:var(--t)}.pop li img{width:56px;height:46px;border-radius:9px;object-fit:cover;flex:none}
+.pop li.ac{background:#efede7}.pop li[aria-selected=true]{background:var(--cr)}.pop li[aria-selected=true].ac{box-shadow:inset 0 0 0 2px var(--o)}.pop li[aria-selected=true]:after{content:"";width:14px;height:7px;border:solid var(--n);border-width:0 0 2.6px 2.6px;transform:translateY(-3px) rotate(-45deg);margin-right:4px;flex:none}
+.pop .nada{padding:18px 16px 22px;color:var(--t)}
+.tapa{position:fixed;inset:0;z-index:89;background:rgba(8,8,8,.55);display:none}.tapa.v{display:block;animation:tap .2s}@keyframes tap{from{opacity:0}}
+/* calendario de nacimiento: año, mes y día, tres toques */
+.fcab{display:flex;align-items:center;gap:6px;padding:10px 10px 0 18px;min-height:56px}.fcab b{flex:1;font:700 26px/1 JF;text-transform:uppercase}.fcab button{min-height:44px;border:0;background:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 10px;border-radius:10px}
+.rej{display:grid;gap:8px;padding:12px 16px 18px;overflow:auto}.rej.a,.rej.m{grid-template-columns:repeat(3,1fr)}.rej.d{grid-template-columns:repeat(7,1fr);gap:3px}.rej button{min-height:52px;border:1.5px solid var(--l);background:#fff;border-radius:12px;font-weight:600;font-size:17px;cursor:pointer}.rej.d button{border:0;min-height:44px;padding:0;font-size:16px}.rej button:hover{background:#efede7}.rej button.si{background:var(--n);color:#fff;border-color:var(--n)}.rej button:focus-visible{outline:3px solid var(--o);outline-offset:1px}.rej .ds{font-size:13px;text-align:center;color:var(--t);font-weight:600;padding:4px 0}
+@media(max-width:640px){.pop{inset:auto 0 0!important;width:auto!important;max-height:86dvh!important;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}.pop.v{animation:sube .26s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{transform:translateY(60%)}}.pop:before{content:"";width:44px;height:5px;border-radius:5px;background:#cbc8bf;margin:9px auto 2px;flex:none}.pop .cab0{display:flex}.pop li{min-height:58px}.pop.lar{height:86dvh}}
+@media(prefers-reduced-motion:reduce){.pop.v,.tapa.v{animation:none!important}}
+/* tarjeta de inicio de cada sede y botones de los formularios */
+.tar,.reg .bt,.tar .bt,dialog .bt{border-radius:var(--r)}
+@media(min-width:821px){.tar{border-radius:24px;padding:30px 28px 28px}}
