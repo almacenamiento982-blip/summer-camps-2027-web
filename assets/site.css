@@ -74,3 +74,26 @@ h2{font-size:clamp(44px,7.4vw,116px)}h3{font-size:clamp(27px,2.7vw,40px);line-he
 @media(max-width:380px){.sed h3{font-size:29px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.cin{animation:none}.js .ap{opacity:1;transform:none}}
+
+/* 30-12 auditoría: en tabletas verticales el cierre usa la foto completa, sin cortar cabezas; encuadre de la niña de Mentalidad */
+@media(min-width:601px) and (max-width:1100px) and (orientation:portrait){.fin{min-height:0;aspect-ratio:4/3}}
+.pas img[src*=a_amigos]{object-position:50% 12%}
+/* 30-12 auditoría: celular en horizontal. Título y botón caben en la primera pantalla */
+@media(max-height:560px) and (orientation:landscape){
+.por>picture img,.por>video{min-height:0}
+.por h1{font-size:min(17svh,9vw)}
+.por .fe{font-size:21px;margin-top:6px}
+.por p.su{font-size:15px;line-height:1.35;margin-top:6px;max-width:60ch}
+.por .ac{display:flex;margin-top:12px}
+.por .ac .bt{min-height:46px;width:auto}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:820px){
+.por .t{min-height:calc(100svh - 20px);padding:calc(var(--cab) + 6px) var(--m) 14px}
+.por h1.ci{font-size:min(calc((100vw - 2*var(--m) - 6px)/var(--c)),22svh)}
+}
+@media(max-height:560px) and (orientation:landscape) and (min-width:821px){
+.por{min-height:0}
+.por .in{align-items:start;padding-top:calc(var(--cab) + 8px);padding-bottom:18px}
+.por h1.ci{font-size:min(calc((100vw - 2*var(--m) - 410px)/var(--c)),22svh)}
+}
+@media(max-height:560px) and (orientation:landscape){.por.gen h1{font-size:min(15svh,8vw)}.por.gen p.su{font-size:14px}}
