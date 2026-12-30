@@ -97,3 +97,11 @@ h2{font-size:clamp(44px,7.4vw,116px)}h3{font-size:clamp(27px,2.7vw,40px);line-he
 .por h1.ci{font-size:min(calc((100vw - 2*var(--m) - 410px)/var(--c)),22svh)}
 }
 @media(max-height:560px) and (orientation:landscape){.por.gen h1{font-size:min(15svh,8vw)}.por.gen p.su{font-size:14px}}
+/* 30-12 auditoría: prueba social y bloque de Italia */
+.prs{background:var(--n);color:#d8d5cd;padding:18px var(--m) 24px;border-top:1px solid #3a3a38;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
+.prs b{font:700 clamp(27px,2.4vw,38px)/1 JF;color:var(--o);margin-right:10px}
+.ita{background:var(--n);color:#fff}
+.ita picture img{display:block;width:100%;height:auto}
+.ita>div{padding:clamp(36px,4.6vw,76px) var(--m) clamp(64px,7vw,110px)}
+.ita .fe2{font:700 clamp(18px,1.6vw,26px)/1.15 JF;text-transform:uppercase;color:var(--o);margin-bottom:12px}
+.ita .lead{color:#d8d5cd}
